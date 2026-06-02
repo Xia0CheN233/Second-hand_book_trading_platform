@@ -1,0 +1,65 @@
+<!--
+  pages/chat/chat.wxml
+  模拟聊天页面
+-->
+<view class="container">
+
+  <!-- 顶部信息栏 -->
+  <view class="chat-header">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <view class="chat-title">
+      <text class="other-name">{{otherUser.nickName}}</text>
+      <text class="book-name" wx:if="{{book}}">{{book.title}}</text>
+    </view>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 交易信息条 -->
+  <view class="deal-info" wx:if="{{transaction}}">
+    <text class="deal-status">
+      状态：
+      <text class="{{transaction.status === 'completed' ? 'text-green' : transaction.status === 'rejected' ? 'text-red' : 'text-orange'}}">
+        {{transaction.status === 'pending' ? '交易中' : transaction.status === 'completed' ? '已完成' : '已关闭'}}
+      </text>
+    </text>
+    <text class="deal-price" wx:if="{{book}}">售价：￥{{book.price}} | 出价：￥{{transaction.offerPrice}}</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollToView}}" scroll-with-animation>
+    <view wx:if="{{messages.length > 0}}">
+      <view
+        wx:for="{{messages}}"
+        wx:key="time"
+        class="msg-item {{item.senderId === currentUser.openId ? 'msg-mine' : 'msg-other'}}"
+      >
+        <view class="msg-bubble {{item.senderId === currentUser.openId ? 'bubble-mine' : 'bubble-other'}}">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+      <view id="msg-bottom"></view>
+    </view>
+
+    <!-- 空消息 -->
+    <view wx:else class="empty-chat">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">开始沟通吧</text>
+      <text class="empty-hint">输入你想咨询的内容</text>
+    </view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <input
+      class="msg-input"
+      type="text"
+      placeholder="输入消息..."
+      value="{{inputText}}"
+      bindinput="onInputChange"
+      confirm-type="send"
+      bindconfirm="onSendMessage"
+    />
+    <button class="send-btn" bindtap="onSendMessage">发送</button>
+  </view>
+
+</view>

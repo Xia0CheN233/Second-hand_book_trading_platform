@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd \"D:\\\\work\\\\软件工程\\\\xiaochen\\\\Second-hand_book_trading_platform\\\\简介.md\")",
+      "Bash(powershell *)"
+    ]
+  }
+}

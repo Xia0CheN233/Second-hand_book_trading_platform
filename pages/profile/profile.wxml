@@ -1,0 +1,152 @@
+<!--
+  pages/profile/profile.wxml
+  个人中心
+-->
+<view class="container">
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-bg"></view>
+    <view class="user-info" wx:if="{{user}}">
+      <!-- 头像 -->
+      <view class="avatar">
+        <text class="avatar-placeholder">👤</text>
+      </view>
+      <!-- 基本信息 -->
+      <view class="user-detail">
+        <view class="user-name">{{user.nickName}}</view>
+        <view class="user-meta">{{user.school}} · {{user.major}} · {{user.grade}}</view>
+      </view>
+      <!-- 编辑按钮 -->
+      <view class="edit-btn" bindtap="onOpenEdit">
+        <text>✏️ 编辑</text>
+      </view>
+    </view>
+
+    <!-- 未登录状态 -->
+    <view class="user-info" wx:else>
+      <view class="avatar" bindtap="onLogin">
+        <text class="avatar-placeholder">👤</text>
+      </view>
+      <view class="user-detail">
+        <view class="login-text" bindtap="onLogin">点击登录</view>
+      </view>
+    </view>
+
+    <!-- 积分卡片 -->
+    <view class="credits-card" wx:if="{{user}}">
+      <view class="credits-value">
+        <text class="credits-num">{{user.credits || 0}}</text>
+        <text class="credits-label">积分</text>
+      </view>
+      <view class="credits-actions">
+        <text class="credits-hint">发布书籍+10 | 完成交易+20</text>
+        <button class="simulate-btn" bindtap="onSimulateDeal">模拟交易(+20)</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-group">
+    <view class="menu-title">交易管理</view>
+    <view class="menu-item" bindtap="onMyPublishTap">
+      <text class="menu-icon">📚</text>
+      <text class="menu-text">我的发布</text>
+      <text class="menu-badge" wx:if="{{myBooks.length > 0}}">{{myBooks.length}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onMyTransactionTap">
+      <text class="menu-icon">💳</text>
+      <text class="menu-text">我的交易</text>
+      <text class="menu-badge" wx:if="{{myTransactions.length > 0}}">{{myTransactions.length}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-group">
+    <view class="menu-title">帮助与反馈</view>
+    <view class="menu-item" bindtap="onReportUser">
+      <text class="menu-icon">⚠️</text>
+      <text class="menu-text">举报</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onOpenFeedback">
+      <text class="menu-icon">📝</text>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-group">
+    <view class="menu-title">设置</view>
+    <view class="menu-item" bindtap="onResetData">
+      <text class="menu-icon">🔄</text>
+      <text class="menu-text">重置演示数据</text>
+      <text class="menu-hint">恢复初始状态</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onPrivacyTap">
+      <text class="menu-icon">🔒</text>
+      <text class="menu-text">隐私协议</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onAboutTap">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 底部版本信息 -->
+  <view class="version-info">
+    <text>校园二手教材交易平台 v1.0</text>
+    <text class="version-sub">软件工程课程团队项目 · 演示版</text>
+  </view>
+
+  <!-- ==================== 编辑个人信息弹窗 ==================== -->
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="onCloseEdit">
+    <view class="modal-card" catchtap>
+      <view class="modal-title">编辑个人信息</view>
+
+      <view class="form-item">
+        <view class="form-label">昵称</view>
+        <input class="form-input" value="{{editForm.nickName}}" bindinput="onEditNickName" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">学校</view>
+        <input class="form-input" value="{{editForm.school}}" bindinput="onEditSchool" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">专业</view>
+        <input class="form-input" value="{{editForm.major}}" bindinput="onEditMajor" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">年级</view>
+        <input class="form-input" value="{{editForm.grade}}" bindinput="onEditGrade" />
+      </view>
+
+      <view class="modal-actions">
+        <button class="modal-btn cancel" bindtap="onCloseEdit">取消</button>
+        <button class="modal-btn confirm" bindtap="onSaveEdit">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 意见反馈弹窗 ==================== -->
+  <view class="modal-mask" wx:if="{{showFeedbackModal}}" bindtap="onCloseFeedback">
+    <view class="modal-card small" catchtap>
+      <view class="modal-title">意见反馈</view>
+      <textarea
+        class="feedback-input"
+        placeholder="请写下您的意见或建议..."
+        value="{{feedbackContent}}"
+        bindinput="onFeedbackInput"
+      />
+      <view class="modal-actions">
+        <button class="modal-btn cancel" bindtap="onCloseFeedback">取消</button>
+        <button class="modal-btn confirm" bindtap="onSubmitFeedback">提交</button>
+      </view>
+    </view>
+  </view>
+
+</view>

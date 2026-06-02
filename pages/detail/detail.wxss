@@ -1,0 +1,279 @@
+/* pages/detail/detail.wxss - 教材详情样式 */
+
+.container {
+  min-height: 100vh;
+  background: #F3F4F6;
+  padding-bottom: 120rpx;
+}
+
+/* 图片区 */
+.image-area {
+  width: 100%;
+  height: 500rpx;
+  background: #E5E7EB;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image-placeholder {
+  font-size: 120rpx;
+  opacity: 0.3;
+}
+.back-btn {
+  position: absolute;
+  top: 48rpx;
+  left: 24rpx;
+  background: rgba(0,0,0,0.5);
+  color: #FFFFFF;
+  padding: 8rpx 20rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+}
+
+/* 价格卡片 */
+.price-card {
+  background: #FFFFFF;
+  padding: 28rpx 24rpx;
+  margin: -24rpx 24rpx 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 5;
+}
+.price-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.price-main {
+  display: flex;
+  align-items: baseline;
+}
+.price-symbol {
+  color: #EF4444;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.price-value {
+  color: #EF4444;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+.price-original {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  text-decoration: line-through;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+.condition-tag {
+  margin-left: auto;
+  background: #DBEAFE;
+  color: #2563EB;
+  padding: 6rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+.book-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+.book-meta {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+.book-meta text {
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+/* 卖家卡片 */
+.seller-card {
+  margin: 0 24rpx 16rpx;
+}
+.seller-header {
+  display: flex;
+  align-items: center;
+}
+.seller-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+.seller-info {
+  flex: 1;
+}
+.seller-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.verified-tag {
+  font-size: 20rpx;
+  background: #D1FAE5;
+  color: #059669;
+  padding: 2rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 12rpx;
+}
+.seller-meta {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+}
+.seller-stats {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+/* 操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid #E5E7EB;
+  gap: 16rpx;
+  z-index: 50;
+}
+.report-btn {
+  width: 120rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  border: 2rpx solid #E5E7EB;
+  background: #FFFFFF;
+  color: #9CA3AF;
+  font-size: 26rpx;
+  text-align: center;
+  padding: 0;
+}
+.report-btn::after {
+  border: none;
+}
+.want-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 700;
+  text-align: center;
+  padding: 0;
+  border: none;
+}
+.want-btn::after {
+  border: none;
+}
+.owner-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  background: #E5E7EB;
+  color: #9CA3AF;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  padding: 0;
+  border: none;
+}
+.owner-btn::after {
+  border: none;
+}
+
+/* 还价弹窗 */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+.modal-card {
+  width: 600rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx;
+}
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+.modal-book-title {
+  font-size: 28rpx;
+  color: #6B7280;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+.modal-price-label {
+  font-size: 26rpx;
+  color: #EF4444;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+.modal-input-row {
+  display: flex;
+  align-items: center;
+  border: 2rpx solid #2563EB;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 28rpx;
+}
+.modal-input-label {
+  font-size: 28rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+.modal-input {
+  flex: 1;
+  font-size: 36rpx;
+  color: #EF4444;
+  font-weight: 700;
+}
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+}
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  text-align: center;
+  padding: 0;
+  border: none;
+}
+.modal-btn::after {
+  border: none;
+}
+.modal-btn.cancel {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+.modal-btn.confirm {
+  background: #2563EB;
+  color: #FFFFFF;
+}

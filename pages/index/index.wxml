@@ -1,0 +1,105 @@
+<!--
+  pages/index/index.wxml
+  首页 - 商品列表
+-->
+<view class="container">
+
+  <!-- 顶栏 -->
+  <view class="header">
+    <view class="header-title">校园二手书</view>
+    <view class="header-subtitle">让知识在校园里温暖流转</view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">🔍</text>
+    <input
+      type="text"
+      placeholder="搜索教材名称、作者或ISBN"
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+      confirm-type="search"
+    />
+    <view class="scan-btn" bindtap="onScanTap">
+      <text>📷</text>
+    </view>
+    <view wx:if="{{searchKeyword}}" class="clear-btn" bindtap="onClearSearch">
+      <text>✕</text>
+    </view>
+  </view>
+
+  <!-- 分类栏 -->
+  <scroll-view class="category-bar" scroll-x>
+    <view
+      wx:for="{{categories}}"
+      wx:key="key"
+      class="category-item {{activeCategory === item.key ? 'active' : ''}}"
+      bindtap="onCategoryChange"
+      data-key="{{item.key}}"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 排序栏 -->
+  <view class="sort-bar">
+    <view
+      class="sort-item {{sortType === 'default' ? 'active' : ''}}"
+      bindtap="onSortChange"
+      data-type="default"
+    >默认</view>
+    <view
+      class="sort-item {{sortType === 'price-asc' ? 'active' : ''}}"
+      bindtap="onSortChange"
+      data-type="price-asc"
+    >价格↑</view>
+    <view
+      class="sort-item {{sortType === 'price-desc' ? 'active' : ''}}"
+      bindtap="onSortChange"
+      data-type="price-desc"
+    >价格↓</view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view wx:if="{{filteredBooks.length > 0}}" class="book-list">
+    <view
+      wx:for="{{filteredBooks}}"
+      wx:key="id"
+      class="book-card"
+      bindtap="onBookTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 图片区域 -->
+      <view class="book-image">
+        <text class="book-image-placeholder">📚</text>
+      </view>
+      <!-- 信息区域 -->
+      <view class="book-info">
+        <view class="book-title">{{item.title}}</view>
+        <view class="book-author" wx:if="{{item.author}}">{{item.author}}</view>
+        <view class="book-bottom">
+          <view class="book-price">
+            <text class="price-symbol">￥</text>
+            <text class="price-value">{{item.price}}</text>
+            <text class="price-original" wx:if="{{item.originalPrice}}">原价￥{{item.originalPrice}}</text>
+          </view>
+          <view class="book-condition tag">{{item.condition}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无相关教材</text>
+    <text class="empty-hint">去发布第一本闲置教材吧</text>
+  </view>
+
+  <!-- 发布按钮（悬浮） -->
+  <view class="float-publish-btn" bindtap="onPublishTap">
+    <text class="plus-icon">+</text>
+  </view>
+
+</view>

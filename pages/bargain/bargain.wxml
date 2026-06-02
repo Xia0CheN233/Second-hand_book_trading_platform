@@ -1,0 +1,97 @@
+<!--
+  pages/bargain/bargain.wxml
+  还价管理页
+-->
+<view class="container">
+
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <view class="top-title">交易管理</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === 'received' ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="received"
+    >
+      收到的还价
+      <view wx:if="{{receivedTransactions.length > 0}}" class="badge">{{receivedTransactions.length}}</view>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'sent' ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="sent"
+    >
+      发出的还价
+    </view>
+  </view>
+
+  <!-- 收到的还价（我是卖家） -->
+  <scroll-view wx:if="{{activeTab === 'received'}}" class="content" scroll-y>
+    <view wx:if="{{receivedTransactions.length > 0}}">
+      <view
+        wx:for="{{receivedTransactions}}"
+        wx:key="id"
+        class="bargain-card"
+      >
+        <view class="bargain-header">
+          <text class="bargain-book-title">{{item.bookTitle}}</text>
+          <text class="bargain-status tag tag-yellow">待处理</text>
+        </view>
+        <view class="bargain-info">
+          <text>我的售价：<text class="price">￥{{item.bookPrice}}</text></text>
+          <text>买家出价：<text class="price">￥{{item.offerPrice}}</text></text>
+        </view>
+        <view class="bargain-actions" wx:if="{{item.status === 'pending'}}">
+          <button class="action-btn reject" bindtap="onRejectOffer" data-id="{{item.id}}">拒绝</button>
+          <button class="action-btn chat" bindtap="onChatTap" data-id="{{item.id}}">沟通</button>
+          <button class="action-btn accept" bindtap="onAcceptOffer" data-id="{{item.id}}">接受</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无收到的还价</text>
+    </view>
+  </scroll-view>
+
+  <!-- 发出的还价（我是买家） -->
+  <scroll-view wx:if="{{activeTab === 'sent'}}" class="content" scroll-y>
+    <view wx:if="{{sentTransactions.length > 0}}">
+      <view
+        wx:for="{{sentTransactions}}"
+        wx:key="id"
+        class="bargain-card"
+      >
+        <view class="bargain-header">
+          <text class="bargain-book-title">{{item.bookTitle}}</text>
+          <text class="bargain-status tag {{item.status === 'pending' ? 'tag-yellow' : item.status === 'completed' ? 'tag-green' : 'tag-red'}}">
+            {{item.status === 'pending' ? '等待回应' : item.status === 'completed' ? '已完成' : '已被拒绝'}}
+          </text>
+        </view>
+        <view class="bargain-info">
+          <text>售价：<text class="price">￥{{item.bookPrice}}</text></text>
+          <text>我的出价：<text class="price">￥{{item.offerPrice}}</text></text>
+        </view>
+        <view class="bargain-actions">
+          <button class="action-btn chat full-width" bindtap="onChatTap" data-id="{{item.id}}">进入沟通</button>
+          <button
+            wx:if="{{item.status === 'pending'}}"
+            class="action-btn accept full-width"
+            bindtap="onSimulateComplete"
+            data-id="{{item.id}}"
+          >模拟确认完成</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无发出的还价</text>
+    </view>
+  </scroll-view>
+
+</view>
